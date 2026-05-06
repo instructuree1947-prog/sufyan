@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة الطلاب - مادة اللغة الإنجليزية</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            max-width: 450px;
+            margin: 0 auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .login-card h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        .login-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .login-tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 16px;
+            font-weight: bold;
+            color: #666;
+            transition: all 0.3s;
+        }
+
+        .login-tab.active {
+            color: #3498db;
+            border-bottom: 3px solid #3498db;
+        }
+
+        .login-form {
+            display: none;
+        }
+
+        .login-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.02);
+        }
+
+        .teacher-panel {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .panel-header h2 {
+            color: #333;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #eee;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 16px;
+            color: #666;
+        }
+
+        .tab.active {
+            color: #3498db;
+            border-bottom: 3px solid #3498db;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .info-box {
+            background: #e8f4fd;
+            border-right: 5px solid #3498db;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .student-panel {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+
+        .score-card {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .score-item {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .score-item h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .score-item .value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #27ae60;
+        }
+
+        .score-item.midyear .value {
+            color: #f39c12;
+        }
+
+        .details-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .details-table th, .details-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .details-table th {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .logout-btn {
+            background: #e74c3c;
+            margin-top: 10px;
+        }
+
+        .logout-btn:hover {
+            background: #c0392b;
+        }
+
+        .student-name {
+            text-align: center;
+            font-size: 20px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            max-width: 800px;
+            width: 95%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .danger {
+            background: #e74c3c;
+        }
+
+        .success {
+            background: #2ecc71;
+        }
+
+        .warning {
+            background: #f39c12;
+        }
+
+        .info {
+            background: #1abc9c;
+        }
+
+        .link-box {
+            background: #f0f0f0;
+            padding: 12px;
+            border-radius: 8px;
+            direction: ltr;
+            text-align: left;
+            word-break: break-all;
+            margin: 10px 0;
+        }
+
+        .link-box a {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        .link-box a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            th, td {
+                font-size: 12px;
+                padding: 5px;
+            }
+            .score-card {
+                grid-template-columns: 1fr 1fr;
+            }
+            .modal-content {
+                width: 98%;
+                padding: 15px;
+            }
+        }
+
+        @media print {
+            .teacher-panel, .login-card, .logout-btn, button {
+                display: none;
+            }
+            .student-panel {
+                box-shadow: none;
+                padding: 0;
+            }
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 نظام إدارة الطلاب</h1>
+            <p>مادة اللغة الإنجليزية - نظام متكامل لحساب الدرجات والغياب</p>
+        </div>
+
+        <div id="loginContainer">
+            <div class="login-card">
+                <div class="login-tabs">
+                    <button class="login-tab active" onclick="switchLoginTab('teacher')">👨‍🏫 مدرس</button>
+                    <button class="login-tab" onclick="switchLoginTab('student')">🎓 طالب</button>
+                </div>
+                
+                <div id="teacherLoginForm" class="login-form active">
+                    <h2>دخول المدرس</h2>
+                    <div class="form-group">
+                        <label>📧 البريد الإلكتروني</label>
+                        <input type="text" id="teacherEmail" placeholder="admin@school.com">
+                    </div>
+                    <div class="form-group">
+                        <label>🔑 الرقم السري للمدرس</label>
+                        <input type="password" id="teacherPassword" placeholder="أدخل الرقم السري">
+                    </div>
+                    <button onclick="teacherLogin()">دخول ▶</button>
+                </div>
+                
+                <div id="studentLoginForm" class="login-form">
+                    <h2>دخول الطالب</h2>
+                    <div class="form-group">
+                        <label>📋 رقم الجلوس</label>
+                        <input type="text" id="studentSeat" placeholder="أدخل رقم الجلوس">
+                    </div>
+                    <div class="form-group">
+                        <label>🔑 الرقم السري</label>
+                        <input type="password" id="studentPassword" placeholder="أدخل الرقم السري">
+                    </div>
+                    <button onclick="studentLogin()">دخول ▶</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="teacherPanel" class="teacher-panel" style="display: none;">
+            <div class="panel-header">
+                <h2>👨‍🏫 لوحة تحكم المدرس</h2>
+                <div class="btn-group">
+                    <button onclick="exportAllData()" class="info">📊 تصدير Excel</button>
+                    <button onclick="showStudentLinks()" class="warning">🔗 روابط الطلاب</button>
+                    <button onclick="logout()" class="danger">🚪 تسجيل خروج</button>
+                </div>
+            </div>
+            
+            <div class="tabs">
+                <button class="tab active" onclick="switchTeacherTab('students')">📋 الطلاب</button>
+                <button class="tab" onclick="switchTeacherTab('sem1')">📅 الفصل الأول</button>
+                <button class="tab" onclick="switchTeacherTab('midyear')">📊 نصف السنة</button>
+                <button class="tab" onclick="switchTeacherTab('sem2')">📅 الفصل الثاني</button>
+                <button class="tab" onclick="switchTeacherTab('results')">🏆 النتائج النهائية</button>
+            </div>
+            
+            <div id="studentsTab"></div>
+            <div id="sem1Tab" class="hidden"></div>
+            <div id="midyearTab" class="hidden"></div>
+            <div id="sem2Tab" class="hidden"></div>
+            <div id="resultsTab" class="hidden"></div>
+        </div>
+
+        <div id="studentPanel" class="student-panel" style="display: none;">
+            <div id="studentContent"></div>
+        </div>
+    </div>
+
+    <div id="linksModal" class="modal">
+        <div class="modal-content">
+            <h3 style="margin-bottom: 20px;">🔗 روابط دخول الطلاب</h3>
+            <div class="info-box">
+                <p>📌 <strong>الرابط العام للبوابة:</strong></p>
+                <div class="link-box" id="publicUrl"></div>
+                <button onclick="copyToClipboard(document.getElementById('publicUrlInner').innerText)" class="success">📋 نسخ الرابط العام</button>
+            </div>
+            <hr>
+            <h4>📋 روابط الطلاب الفردية (يمكن إرسال كل رابط للطالب المناسب)</h4>
+            <div class="table-container" style="max-height: 400px; overflow-y: auto;">
+                <table style="width: 100%; font-size: 12px;">
+                    <thead>
+                        <tr><th>رقم الجلوس</th><th>الاسم</th><th>الرابط المخصص</th><th>الرقم السري</th><th>إجراءات</th></tr>
+                    </thead>
+                    <tbody id="studentLinksBody"></tbody>
+                </table>
+            </div>
+            <div class="btn-group" style="display: flex; gap: 10px; justify-content: center; margin-top: 20px;">
+                <button onclick="closeModal()" class="danger">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات المدرس (يمكن تغييرها)
+        const TEACHER_EMAIL = "admin@school.com";
+        const TEACHER_PASSWORD = "admin123";
+
+        const STORAGE_KEYS = {
+            STUDENTS: 'school_students',
+            SEM1_MONTH1: 'school_sem1_month1',
+            SEM1_MONTH2: 'school_sem1_month2',
+            SEM2_MONTH1: 'school_sem2_month1',
+            SEM2_MONTH2: 'school_sem2_month2',
+            MIDYEAR: 'school_midyear_scores'
+        };
+
+        let students = [];
+        let midyearScores = {};
+
+        function loadData() {
+            const stored = localStorage.getItem(STORAGE_KEYS.STUDENTS);
+            students = stored ? JSON.parse(stored) : [];
+            const midStored = localStorage.getItem(STORAGE_KEYS.MIDYEAR);
+            midyearScores = midStored ? JSON.parse(midStored) : {};
+        }
+
+        function saveStudents() {
+            localStorage.setItem(STORAGE_KEYS.STUDENTS, JSON.stringify(students));
+        }
+
+        function saveMidyearScores() {
+            localStorage.setItem(STORAGE_KEYS.MIDYEAR, JSON.stringify(midyearScores));
+        }
+
+        function getMonthData(semester, month) {
+            const key = semester === 1 ? 
+                (month === 1 ? STORAGE_KEYS.SEM1_MONTH1 : STORAGE_KEYS.SEM1_MONTH2) :
+                (month === 1 ? STORAGE_KEYS.SEM2_MONTH1 : STORAGE_KEYS.SEM2_MONTH2);
+            const stored = localStorage.getItem(key);
+            return stored ? JSON.parse(stored) : {};
+        }
+
+        function saveMonthData(semester, month, data) {
+            const key = semester === 1 ? 
+                (month === 1 ? STORAGE_KEYS.SEM1_MONTH1 : STORAGE_KEYS.SEM1_MONTH2) :
+                (month === 1 ? STORAGE_KEYS.SEM2_MONTH1 : STORAGE_KEYS.SEM2_MONTH2);
+            localStorage.setItem(key, JSON.stringify(data));
+        }
+
+        function calculateStudentMonthScore(seatNumber, semester, month) {
+            const monthData = getMonthData(semester, month);
+            const studentData = monthData[seatNumber];
+            if (!studentData) return null;
+            
+            const dailyTotal = (studentData.daily1 || 0) + (studentData.daily2 || 0) + (studentData.daily3 || 0);
+            const attendanceScore = studentData.attendance || 0;
+            const totalBeforeMonthly = dailyTotal + attendanceScore;
+            const monthlyExam = studentData.monthly || 0;
+            let finalScore = totalBeforeMonthly + monthlyExam;
+            if (finalScore > 100) finalScore = 100;
+            
+            return {
+                daily1: studentData.daily1 || 0,
+                daily2: studentData.daily2 || 0,
+                daily3: studentData.daily3 || 0,
+                attendance: attendanceScore,
+                monthly: monthlyExam,
+                finalScore: finalScore
+            };
+        }
+
+        function calculateSemesterAverage(seatNumber, semester) {
+            const month1 = calculateStudentMonthScore(seatNumber, semester, 1);
+            const month2 = calculateStudentMonthScore(seatNumber, semester, 2);
+            if (!month1 || !month2) return null;
+            return (month1.finalScore + month2.finalScore) / 2;
+        }
+
+        function getMidyearScore(seatNumber) {
+            if (midyearScores[seatNumber] !== undefined && midyearScores[seatNumber] !== null) {
+                return midyearScores[seatNumber];
+            }
+            return calculateSemesterAverage(seatNumber, 1);
+        }
+
+        function generatePassword() {
+            return Math.random().toString(36).substring(2, 10).toUpperCase();
+        }
+
+        // ==================== تسجيل الدخول ====================
+        function switchLoginTab(type) {
+            const tabs = document.querySelectorAll('.login-tab');
+            tabs.forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            const teacherForm = document.getElementById('teacherLoginForm');
+            const studentForm = document.getElementById('studentLoginForm');
+            
+            if (type === 'teacher') {
+                teacherForm.classList.add('active');
+                studentForm.classList.remove('active');
+            } else {
+                teacherForm.classList.remove('active');
+                studentForm.classList.add('active');
+            }
+        }
+
+        function teacherLogin() {
+            const email = document.getElementById('teacherEmail').value.trim();
+            const password = document.getElementById('teacherPassword').value.trim();
+            
+            if (email === TEACHER_EMAIL && password === TEACHER_PASSWORD) {
+                document.getElementById('loginContainer').style.display = 'none';
+                document.getElementById('teacherPanel').style.display = 'block';
+                loadData();
+                renderStudentsTab();
+            } else {
+                alert('❌ البريد الإلكتروني أو الرقم السري غير صحيح');
+            }
+        }
+
+        function studentLogin() {
+            const seatNumber = document.getElementById('studentSeat').value.trim();
+            const password = document.getElementById('studentPassword').value.trim();
+            
+            loadData();
+            const student = students.find(s => s.seatNumber === seatNumber && s.password === password);
+            
+            if (!student) {
+                alert('❌ رقم الجلوس أو الرقم السري غير صحيح');
+                return;
+            }
+            
+            document.getElementById('loginContainer').style.display = 'none';
+            document.getElementById('studentPanel').style.display = 'block';
+            renderStudentResults(student);
+        }
+
+        function logout() {
+            document.getElementById('loginContainer').style.display = 'block';
+            document.getElementById('teacherPanel').style.display = 'none';
+            document.getElementById('studentPanel').style.display = 'none';
+            document.getElementById('teacherEmail').value = '';
+            document.getElementById('teacherPassword').value = '';
+            document.getElementById('studentSeat').value = '';
+            document.getElementById('studentPassword').value = '';
+            switchLoginTab('teacher');
+        }
+
+        // ==================== واجهة المدرس ====================
+        function switchTeacherTab(tab) {
+            const tabs = document.querySelectorAll('#teacherPanel .tab');
+            tabs.forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            document.getElementById('studentsTab').classList.add('hidden');
+            document.getElementById('sem1Tab').classList.add('hidden');
+            document.getElementById('midyearTab').classList.add('hidden');
+            document.getElementById('sem2Tab').classList.add('hidden');
+            document.getElementById('resultsTab').classList.add('hidden');
+            
+            if (tab === 'students') {
+                document.getElementById('studentsTab').classList.remove('hidden');
+                renderStudentsTab();
+            } else if (tab === 'sem1') {
+                document.getElementById('sem1Tab').classList.remove('hidden');
+                renderSemesterTab(1);
+            } else if (tab === 'midyear') {
+                document.getElementById('midyearTab').classList.remove('hidden');
+                renderMidyearTab();
+            } else if (tab === 'sem2') {
+                document.getElementById('sem2Tab').classList.remove('hidden');
+                renderSemesterTab(2);
+            } else if (tab === 'results') {
+                document.getElementById('resultsTab').classList.remove('hidden');
+                renderResultsTab();
+            }
+        }
+
+        function renderStudentsTab() {
+            const container = document.getElementById('studentsTab');
+            
+            let html = `
+                <div style="margin-bottom: 20px;">
+                    <h3>➕ إضافة طالب جديد</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: end;">
+                        <div class="form-group">
+                            <label>رقم الجلوس</label>
+                            <input type="text" id="newSeat" placeholder="مثال: 2024001">
+                        </div>
+                        <div class="form-group">
+                            <label>اسم الطالب</label>
+                            <input type="text" id="newName" placeholder="الاسم الكامل">
+                        </div>
+                        <button onclick="addStudent()" class="success">➕ إضافة</button>
+                    </div>
+                </div>
+                <hr>
+                <h3>📋 قائمة الطلاب</h3>
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>رقم الجلوس</th><th>اسم الطالب</th><th>الرقم السري</th><th>إجراءات</th></tr></thead>
+                        <tbody id="studentsTableBody"></tbody>
+                    </table>
+                </div>
+            `;
+            container.innerHTML = html;
+            renderStudentsTable();
+        }
+
+        function renderStudentsTable() {
+            const tbody = document.getElementById('studentsTableBody');
+            if (!tbody) return;
+            
+            let html = '';
+            students.forEach(s => {
+                html += `
+                    <tr>
+                        <td>${s.seatNumber}</td>
+                        <td>${s.name}</td>
+                        <td>${s.password}</td>
+                        <td>
+                            <button class="warning" onclick="editStudentPassword('${s.seatNumber}', '${s.name}')">🔑 تعديل السري</button>
+                            <button class="danger" onclick="deleteStudent('${s.seatNumber}')">🗑 حذف</button>
+                        </td>
+                    </tr>
+                `;
+            });
+            if (students.length === 0) {
+                html = '<tr><td colspan="4" style="text-align: center;">لا يوجد طلاب - قم بإضافة طالب جديد</td></tr>';
+            }
+            tbody.innerHTML = html;
+        }
+
+        function addStudent() {
+            const seatInput = document.getElementById('newSeat');
+            const nameInput = document.getElementById('newName');
+            
+            const seatNumber = seatInput.value.trim();
+            const name = nameInput.value.trim();
+            
+            if (!seatNumber || !name) {
+                alert('الرجاء إدخال رقم الجلوس واسم الطالب');
+                return;
+            }
+            
+            if (students.find(s => s.seatNumber === seatNumber)) {
+                alert('رقم الجلوس موجود مسبقاً');
+                return;
+            }
+            
+            const password = generatePassword();
+            students.push({ seatNumber, name, password });
+            saveStudents();
+            
+            seatInput.value = '';
+            nameInput.value = '';
+            
+            renderStudentsTable();
+            alert(`تمت إضافة الطالب بنجاح!\nالرقم السري: ${password}`);
+        }
+
+        function editStudentPassword(seatNumber, name) {
+            const newPassword = prompt(`تعديل الرقم السري للطالب: ${name}\nأدخل الرقم السري الجديد:`, 
+                Math.random().toString(36).substring(2, 10).toUpperCase());
+            if (newPassword && newPassword.trim()) {
+                const student = students.find(s => s.seatNumber === seatNumber);
+                if (student) {
+                    student.password = newPassword.trim();
+                    saveStudents();
+                    renderStudentsTable();
+                    alert('تم تعديل الرقم السري بنجاح');
+                }
+            }
+        }
+
+        function deleteStudent(seatNumber) {
+            if (confirm('هل أنت متأكد من حذف هذا الطالب؟')) {
+                students = students.filter(s => s.seatNumber !== seatNumber);
+                saveStudents();
+                
+                for (let sem of [1, 2]) {
+                    for (let mon of [1, 2]) {
+                        const monthData = getMonthData(sem, mon);
+                        delete monthData[seatNumber];
+                        saveMonthData(sem, mon, monthData);
+                    }
+                }
+                delete midyearScores[seatNumber];
+                saveMidyearScores();
+                
+                renderStudentsTable();
+                alert('تم حذف الطالب وجميع درجاته');
+            }
+        }
+
+        function renderSemesterTab(semester) {
+            const container = document.getElementById(`sem${semester}Tab`);
+            const semesterName = semester === 1 ? 'الفصل الأول' : 'الفصل الثاني';
+            
+            let html = `
+                <div class="info-box">
+                    <strong>📝 ${semesterName}</strong> - يمكنك إدخال درجات الطلاب للشهر الأول والشهر الثاني
+                </div>
+                <div class="tabs" style="border-bottom: none;">
+                    <button class="tab active" onclick="showMonth(${semester}, 1)">📅 الشهر الأول</button>
+                    <button class="tab" onclick="showMonth(${semester}, 2)">📅 الشهر الثاني</button>
+                </div>
+                <div id="month1-${semester}"></div>
+                <div id="month2-${semester}" class="hidden"></div>
+            `;
+            container.innerHTML = html;
+            showMonth(semester, 1);
+        }
+
+        function showMonth(semester, month) {
+            const container = document.getElementById(`month${month}-${semester}`);
+            if (!container) return;
+            
+            const otherContainer = document.getElementById(`month${month === 1 ? 2 : 1}-${semester}`);
+            if (otherContainer) otherContainer.classList.add('hidden');
+            container.classList.remove('hidden');
+            
+            const monthData = getMonthData(semester, month);
+            
+            let html = `
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>رقم الجلوس</th><th>الاسم</th><th>الغياب (من 10)</th>
+                                <th>امتحان يومي 1</th><th>امتحان يومي 2</th><th>امتحان يومي 3</th>
+                                <th>امتحان الشهر</th><th>المجموع</th><th>حفظ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+            
+            students.forEach(student => {
+                const existing = monthData[student.seatNumber] || {};
+                const score = calculateStudentMonthScore(student.seatNumber, semester, month);
+                
+                html += `
+                    <tr>
+                        <td>${student.seatNumber}</td>
+                        <td>${student.name}</td>
+                        <td><input type="number" id="att-${semester}-${month}-${student.seatNumber}" value="${existing.attendance || 0}" min="0" max="10" step="1" style="width: 70px;"></td>
+                        <td><input type="number" id="d1-${semester}-${month}-${student.seatNumber}" value="${existing.daily1 || 0}" min="0" max="10" step="1" style="width: 70px;"></td>
+                        <td><input type="number" id="d2-${semester}-${month}-${student.seatNumber}" value="${existing.daily2 || 0}" min="0" max="10" step="1" style="width: 70px;"></td>
+                        <td><input type="number" id="d3-${semester}-${month}-${student.seatNumber}" value="${existing.daily3 || 0}" min="0" max="10" step="1" style="width: 70px;"></td>
+                        <td><input type="number" id="mon-${semester}-${month}-${student.seatNumber}" value="${existing.monthly || 0}" min="0" max="70" step="1" style="width: 70px;"></td>
+                        <td style="font-weight: bold; background: ${score && score.finalScore >= 60 ? '#d4edda' : '#f8d7da'}">${score ? score.finalScore : '0'}</td>
+                        <td><button onclick="saveMonthScore(${semester}, ${month}, '${student.seatNumber}')" class="success">💾 حفظ</button></td>
+                    </tr>
+                `;
+            });
+            
+            if (students.length === 0) {
+                html += `<tr><td colspan="9" style="text-align: center;">لا يوجد طلاب - قم بإضافة طلاب أولاً</td></tr>`;
+            }
+            
+            html += `</tbody></table></div>`;
+            container.innerHTML = html;
+        }
+
+        function saveMonthScore(semester, month, seatNumber) {
+            const attendance = parseInt(document.getElementById(`att-${semester}-${month}-${seatNumber}`).value) || 0;
+            const daily1 = parseInt(document.getElementById(`d1-${semester}-${month}-${seatNumber}`).value) || 0;
+            const daily2 = parseInt(document.getElementById(`d2-${semester}-${month}-${seatNumber}`).value) || 0;
+            const daily3 = parseInt(document.getElementById(`d3-${semester}-${month}-${seatNumber}`).value) || 0;
+            const monthly = parseInt(document.getElementById(`mon-${semester}-${month}-${seatNumber}`).value) || 0;
+            
+            const monthData = getMonthData(semester, month);
+            monthData[seatNumber] = { attendance, daily1, daily2, daily3, monthly };
+            saveMonthData(semester, month, monthData);
+            
+            showMonth(semester, month);
+            alert('تم حفظ الدرجات بنجاح');
+        }
+
+        function renderMidyearTab() {
+            const container = document.getElementById('midyearTab');
+            
+            let html = `
+                <div class="info-box">
+                    <strong>📌 نصف السنة</strong> - الدرجة تظهر تلقائياً من معدل الفصل الأول، يمكنك تعديلها يدوياً
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>رقم الجلوس</th><th>الاسم</th><th>معدل الفصل الأول</th><th>درجة نصف السنة</th><th>حفظ</th></tr></thead>
+                        <tbody>
+            `;
+            
+            students.forEach(student => {
+                const autoScore = calculateSemesterAverage(student.seatNumber, 1);
+                const currentScore = midyearScores[student.seatNumber] !== undefined ? midyearScores[student.seatNumber] : (autoScore || 0);
+                
+                html += `
+                    <tr>
+                        <td>${student.seatNumber}</td>
+                        <td>${student.name}</td>
+                        <td>${autoScore ? autoScore.toFixed(2) : '0'}</td>
+                        <td><input type="number" id="midyear-${student.seatNumber}" value="${currentScore}" min="0" max="100" step="0.5" style="width: 100px;"></td>
+                        <td><button onclick="saveMidyear('${student.seatNumber}')" class="success">💾 حفظ</button></td>
+                    </tr>
+                `;
+            });
+            
+            if (students.length === 0) {
+                html += `<tr><td colspan="5" style="text-align: center;">لا يوجد طلاب</td></tr>`;
+            }
+            
+            html += `</tbody></table></div>`;
+            container.innerHTML = html;
+        }
+
+        function saveMidyear(seatNumber) {
+            const score = parseFloat(document.getElementById(`midyear-${seatNumber}`).value);
+            if (isNaN(score) || score < 0 || score > 100) {
+                alert('الرجاء إدخال درجة صحيحة بين 0 و 100');
+                return;
+            }
+            midyearScores[seatNumber] = score;
+            saveMidyearScores();
+            renderMidyearTab();
+            alert('تم حفظ درجة نصف السنة');
+        }
+
+        function renderResultsTab() {
+            const container = document.getElementById('resultsTab');
+            
+            let html = `
+                <h3>🏆 النتائج النهائية</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>رقم الجلوس</th><th>الاسم</th><th>الفصل الأول</th>
+                                <th>نصف السنة</th><th>الفصل الثاني</th><th>المعدل السنوي</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+            
+            students.forEach(student => {
+                const avg1 = calculateSemesterAverage(student.seatNumber, 1);
+                const avg2 = calculateSemesterAverage(student.seatNumber, 2);
+                const midyear = getMidyearScore(student.seatNumber);
+                const annual = (avg1 && avg2) ? (avg1 + avg2) / 2 : null;
+                
+                html += `
+                    <tr>
+                        <td>${student.seatNumber}</td>
+                        <td>${student.name}</td>
+                        <td>${avg1 ? avg1.toFixed(2) : '0'}</td>
+                        <td style="background: #fff3cd; font-weight: bold;">${midyear ? midyear.toFixed(2) : '0'}</td>
+                        <td>${avg2 ? avg2.toFixed(2) : '0'}</td>
+                        <td style="background: #d4edda; font-weight: bold;">${annual ? annual.toFixed(2) : '0'}</td>
+                    </tr>
+                `;
+            });
+            
+            html += `</tbody></table></div>`;
+            container.innerHTML = html;
+        }
+
+        // ==================== روابط الطلاب (نسخة معدلة تعمل بشكل صحيح) ====================
+        function showStudentLinks() {
+            const baseUrl = window.location.href.split('?')[0];
+            const publicUrl = baseUrl;
+            
+            // عرض الرابط العام
+            document.getElementById('publicUrl').innerHTML = `<span id="publicUrlInner" style="direction: ltr; display: inline-block;">${publicUrl}</span>`;
+            
+            const tbody = document.getElementById('studentLinksBody');
+            let html = '';
+            
+            students.forEach(student => {
+                const studentUrl = `${baseUrl}?auto=${encodeURIComponent(student.seatNumber)}`;
+                // ترميز الرابط لاستخدامه في onclick
+                const escapedUrl = studentUrl.replace(/'/g, "\\'");
+                html += `
+                    <tr>
+                        <td>${student.seatNumber}</td>
+                        <td>${student.name}</td>
+                        <td style="direction: ltr; text-align: left; font-size: 11px; word-break: break-all;">
+                            <a href="${studentUrl}" target="_blank" style="color: #3498db; text-decoration: none;">${studentUrl}</a>
+                        </td>
+                        <td>${student.password}</td>
+                        <td>
+                            <div style="display: flex; flex-direction: column; gap: 5px;">
+                                <button onclick="copyToClipboard('${escapedUrl}')" class="info" style="padding: 5px 10px; font-size: 12px; width: auto;">📋 نسخ الرابط</button>
+                                <button onclick="openLink('${escapedUrl}')" class="success" style="padding: 5px 10px; font-size: 12px; width: auto;">🔗 فتح الرابط</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            if (students.length === 0) {
+                html = '<tr><td colspan="5" style="text-align: center;">لا يوجد طلاب</td></tr>';
+            }
+            
+            tbody.innerHTML = html;
+            document.getElementById('linksModal').style.display = 'flex';
+        }
+
+        function copyToClipboard(text) {
+            // طريقة متقدمة للنسخ تعمل على جميع المتصفحات
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    alert('✅ تم نسخ الرابط بنجاح');
+                }).catch(() => {
+                    fallbackCopy(text);
+                });
+            } else {
+                fallbackCopy(text);
+            }
+        }
+
+        function fallbackCopy(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.top = '0';
+            textarea.style.left = '0';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.focus();
+            textarea.select();
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    alert('✅ تم نسخ الرابط بنجاح');
+                } else {
+                    alert('❌ فشل نسخ الرابط، يمكنك نسخه يدوياً');
+                }
+            } catch (err) {
+                alert('❌ حدث خطأ، يمكنك نسخ الرابط يدوياً');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function openLink(url) {
+            window.open(url, '_blank');
+        }
+
+        function closeModal() {
+            document.getElementById('linksModal').style.display = 'none';
+        }
+
+        // ==================== تصدير Excel ====================
+        function exportAllData() {
+            const data = [];
+            data.push(['نظام إدارة الطلاب - تقرير كامل']);
+            data.push(['تاريخ التصدير:', new Date().toLocaleDateString('ar-EG')]);
+            data.push([]);
+            data.push(['النتائج النهائية']);
+            data.push(['رقم الجلوس', 'الاسم', 'الفصل الأول', 'نصف السنة', 'الفصل الثاني', 'المعدل السنوي']);
+            
+            students.forEach(student => {
+                const avg1 = calculateSemesterAverage(student.seatNumber, 1);
+                const avg2 = calculateSemesterAverage(student.seatNumber, 2);
+                const midyear = getMidyearScore(student.seatNumber);
+                const annual = (avg1 && avg2) ? (avg1 + avg2) / 2 : null;
+                data.push([student.seatNumber, student.name, avg1 ? avg1.toFixed(2) : 0, midyear ? midyear.toFixed(2) : 0, avg2 ? avg2.toFixed(2) : 0, annual ? annual.toFixed(2) : 0]);
+            });
+            
+            const ws = XLSX.utils.aoa_to_sheet(data);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'نتائج الطلاب');
+            XLSX.writeFile(wb, `تقرير_الطلاب_${new Date().toISOString().split('T')[0]}.xlsx`);
+        }
+
+        // ==================== واجهة الطالب ====================
+        function renderStudentResults(student) {
+            const avg1 = calculateSemesterAverage(student.seatNumber, 1);
+            const avg2 = calculateSemesterAverage(student.seatNumber, 2);
+            const midyear = getMidyearScore(student.seatNumber);
+            const annual = (avg1 && avg2) ? (avg1 + avg2) / 2 : null;
+            
+            const m1s1 = calculateStudentMonthScore(student.seatNumber, 1, 1);
+            const m2s1 = calculateStudentMonthScore(student.seatNumber, 1, 2);
+            const m1s2 = calculateStudentMonthScore(student.seatNumber, 2, 1);
+            const m2s2 = calculateStudentMonthScore(student.seatNumber, 2, 2);
+            
+            const html = `
+                <div class="student-name">
+                    🌸 مرحباً ${student.name} 🌸
+                </div>
+                
+                <div class="score-card">
+                    <div class="score-item">
+                        <h4>📖 الفصل الأول</h4>
+                        <div class="value">${avg1 ? avg1.toFixed(2) : '0'}</div>
+                    </div>
+                    <div class="score-item midyear">
+                        <h4>📅 نصف السنة</h4>
+                        <div class="value" style="color: #f39c12;">${midyear ? midyear.toFixed(2) : '0'}</div>
+                    </div>
+                    <div class="score-item">
+                        <h4>📚 الفصل الثاني</h4>
+                        <div class="value">${avg2 ? avg2.toFixed(2) : '0'}</div>
+                    </div>
+                    <div class="score-item">
+                        <h4>⭐ المعدل السنوي</h4>
+                        <div class="value">${annual ? annual.toFixed(2) : '0'}</div>
+                    </div>
+                </div>
+                
+                <h3 style="margin: 20px 0 10px 0;">📋 تفاصيل الدرجات</h3>
+                <table class="details-table">
+                    <thead>
+                        <tr>
+                            <th></th><th>الغياب</th><th>يومي1</th><th>يومي2</th><th>يومي3</th><th>امتحان الشهر</th><th>المجموع</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background:#e8f4fd;"><td colspan="7"><strong>📖 الفصل الأول</strong></td></tr>
+                        <tr><td>الشهر الأول</td><td>${m1s1?.attendance || 0}</td><td>${m1s1?.daily1 || 0}</td><td>${m1s1?.daily2 || 0}</td><td>${m1s1?.daily3 || 0}</td><td>${m1s1?.monthly || 0}</td><td><strong>${m1s1?.finalScore || 0}</strong></td></tr>
+                        <tr><td>الشهر الثاني</td><td>${m2s1?.attendance || 0}</td><td>${m2s1?.daily1 || 0}</td><td>${m2s1?.daily2 || 0}</td><td>${m2s1?.daily3 || 0}</td><td>${m2s1?.monthly || 0}</td><td><strong>${m2s1?.finalScore || 0}</strong></td></tr>
+                        <tr style="background:#e8f4fd;"><td colspan="7"><strong>📚 الفصل الثاني</strong></td></tr>
+                        <tr><td>الشهر الأول</td><td>${m1s2?.attendance || 0}</td><td>${m1s2?.daily1 || 0}</td><td>${m1s2?.daily2 || 0}</td><td>${m1s2?.daily3 || 0}</td><td>${m1s2?.monthly || 0}</td><td><strong>${m1s2?.finalScore || 0}</strong></td></tr>
+                        <tr><td>الشهر الثاني</td><td>${m2s2?.attendance || 0}</td><td>${m2s2?.daily1 || 0}</td><td>${m2s2?.daily2 || 0}</td><td>${m2s2?.daily3 || 0}</td><td>${m2s2?.monthly || 0}</td><td><strong>${m2s2?.finalScore || 0}</strong></td></tr>
+                    </tbody>
+                    <tfoot>
+                        <tr style="background:#f0f0f0;"><td colspan="6"><strong>معدل الفصل الأول</strong></td><td><strong>${avg1 ? avg1.toFixed(2) : 0}</strong></td></tr>
+                        <tr style="background:#fff3cd;"><td colspan="6"><strong>نصف السنة (معتمد)</strong></td><td><strong>${midyear ? midyear.toFixed(2) : 0}</strong></td></tr>
+                        <tr style="background:#f0f0f0;"><td colspan="6"><strong>معدل الفصل الثاني</strong></td><td><strong>${avg2 ? avg2.toFixed(2) : 0}</strong></td></tr>
+                        <tr style="background:#d4edda;"><td colspan="6"><strong>المعدل السنوي</strong></td><td><strong>${annual ? annual.toFixed(2) : '0'}</strong></td></tr>
+                    </tfoot>
+                </table>
+                
+                <div style="display: flex; gap: 10px; margin-top: 25px;">
+                    <button onclick="window.print()" class="info">🖨️ طباعة النتيجة</button>
+                    <button onclick="logout()" class="danger">🚪 تسجيل خروج</button>
+                </div>
+            `;
+            
+            document.getElementById('studentContent').innerHTML = html;
+        }
+
+        // التحقق من وجود رقم جلوس في الرابط
+        window.onload = function() {
+            loadData();
+            const urlParams = new URLSearchParams(window.location.search);
+            const autoSeat = urlParams.get('auto');
+            if (autoSeat) {
+                document.getElementById('studentSeat').value = autoSeat;
+                switchLoginTab('student');
+            }
+        }
+    </script>
+</body>
+</html>
